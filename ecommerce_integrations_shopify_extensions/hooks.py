@@ -1,14 +1,14 @@
 app_name = "ecommerce_integrations_shopify_extensions"
 app_title = "Ecommerce Integrations Shopify Extensions"
 app_publisher = "Can Demiralp"
-app_description = "Extends the Shopify connector of ecommerce_integrations with fulfillment, refund, return and payout flows"
+app_description = "Shopify fulfillments, refunds, returns and payouts for ecommerce_integrations"
 app_email = "github@candemiralp.com"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext", "ecommerce_integrations"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -25,12 +25,12 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/ecommerce_integrations_shopify_extensions/css/ecommerce_integrations_shopify_extensions.css"
-# app_include_js = "/assets/ecommerce_integrations_shopify_extensions/js/ecommerce_integrations_shopify_extensions.js"
+# app_include_css = "/assets/ecommerce_integrations_shopify_extensions/css/app.css"
+# app_include_js = "/assets/ecommerce_integrations_shopify_extensions/js/app.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/ecommerce_integrations_shopify_extensions/css/ecommerce_integrations_shopify_extensions.css"
-# web_include_js = "/assets/ecommerce_integrations_shopify_extensions/js/ecommerce_integrations_shopify_extensions.js"
+# web_include_css = "/assets/ecommerce_integrations_shopify_extensions/css/app.css"
+# web_include_js = "/assets/ecommerce_integrations_shopify_extensions/js/app.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "ecommerce_integrations_shopify_extensions/public/scss/website"
@@ -83,7 +83,8 @@ app_license = "mit"
 # ------------
 
 # before_install = "ecommerce_integrations_shopify_extensions.install.before_install"
-# after_install = "ecommerce_integrations_shopify_extensions.install.after_install"
+after_install = "ecommerce_integrations_shopify_extensions.install.after_install"
+after_migrate = "ecommerce_integrations_shopify_extensions.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -211,6 +212,12 @@ app_license = "mit"
 
 # ignore_links_on_delete = ["Communication", "ToDo"]
 
+# Shipping events of the Shipping Integrations app
+# ------------------------------------------------
+# Only that app reads this hook: without it installed nothing calls these handlers, so it is not a required
+# app (ADR-001). Stories 04, 05 and 08 add handlers.
+shipping_event_handlers = {}
+
 # Request Events
 # ----------------
 # before_request = ["ecommerce_integrations_shopify_extensions.utils.before_request"]
@@ -263,4 +270,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
