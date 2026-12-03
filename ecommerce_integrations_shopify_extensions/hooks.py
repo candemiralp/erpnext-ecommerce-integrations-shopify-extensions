@@ -1,9 +1,7 @@
 app_name = "ecommerce_integrations_shopify_extensions"
 app_title = "Ecommerce Integrations Shopify Extensions"
 app_publisher = "Can Demiralp"
-app_description = (
-	"Shopify fulfillments, refunds, returns and payouts for ecommerce_integrations"
-)
+app_description = "Shopify fulfillments, refunds, returns and payouts for ecommerce_integrations"
 app_email = "github@candemiralp.com"
 app_license = "mit"
 
