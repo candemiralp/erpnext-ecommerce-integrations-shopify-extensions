@@ -1,9 +1,9 @@
 [project]
 name = "ecommerce_integrations_shopify_extensions"
 authors = [
-    { name = "Can Demiralp", email = "github@candemiralp.com"}
+    { name = "Can Demiralp", email = "github@candemiralp.com" }
 ]
-description = "Extends the Shopify connector of ecommerce_integrations with fulfillment, refund, return and payout flows"
+description = "Shopify fulfillments, refunds, returns and payouts for ecommerce_integrations"
 requires-python = ">=3.11"
 readme = "README.md"
 dynamic = ["version"]
@@ -28,29 +28,15 @@ line-length = 110
 target-version = "py311"
 
 [tool.ruff.lint]
-select = [
-    "F",
-    "E",
-    "W",
-    "I",
-    "UP",
-    "B",
-    "RUF",
-]
+select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = [
     "B017", # assertRaises(Exception) - should be more specific
-    "B018", # useless expression, not assigned to anything
-    "B023", # function doesn't bind loop variable - will have last iteration's value
-    "B904", # raise inside except without from
-    "E101", # indentation contains mixed spaces and tabs
+    "E101", # indentation contains mixed spaces and tabs (frappe uses tabs)
     "E402", # module level import not at top of file
-    "E501", # line too long
     "E741", # ambiguous variable name
-    "F401", # "unused" imports
     "F403", # can't detect undefined names from * import
     "F405", # can't detect undefined names from * import
     "F722", # syntax error in forward type annotation
-    "W191", # indentation contains tabs
 ]
 typing-modules = ["frappe.types.DF"]
 

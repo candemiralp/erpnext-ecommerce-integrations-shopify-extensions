@@ -5,3 +5,8 @@
 tags
 node_modules
 __pycache__
+# Build output of `bench build` (bundles get content-hashed names there)
+ecommerce_integrations_shopify_extensions/public/dist/
+
+# Story files: working notes for the dev environment; not published.
+docs/stories/
